@@ -1,0 +1,259 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Founders Grotesk";
+  src: url("/fonts/FG-R.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Founders Grotesk";
+  src: url("/fonts/FG-B.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Founders Grotesk Mono";
+  src: url("/fonts/FGM-R.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --font-sans: "Founders Grotesk", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "Founders Grotesk Mono", ui-monospace, monospace;
+  --color-obsidian: #000000;
+  --color-canvas: #121212;
+  --color-surface: #181818;
+  --color-surface-elevated: #1E1E1E;
+  --color-ink-white: #FFFFFF;
+  --color-muted: #B3B3B3;
+  --color-subtle: #757575;
+  --color-hairline: #2A2A2A;
+  --color-amber-accent: #FFA200;
+}
+
+@layer base {
+  html {
+    font-family: "Founders Grotesk", ui-sans-serif, system-ui, sans-serif;
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  body {
+    font-family: "Founders Grotesk", ui-sans-serif, system-ui, sans-serif;
+    font-weight: 400;
+    background-color: #121212;
+    color: #FFFFFF;
+    overflow-x: hidden;
+  }
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Reference Typographic Scale (1440px baseline proportions) */
+.aod-hero-title {
+  font-family: "Founders Grotesk", sans-serif;
+  font-weight: 400;
+  font-size: clamp(3.25rem, 6.39vw, 5.75rem); /* 52px mobile -> 92px desktop */
+  line-height: 0.90;
+  letter-spacing: -0.04em;
+}
+
+.aod-section-title {
+  font-family: "Founders Grotesk", sans-serif;
+  font-weight: 400;
+  font-size: clamp(2.5rem, 5vw, 4.5rem); /* 40px mobile -> 72px desktop */
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+}
+
+.aod-sub-title {
+  font-family: "Founders Grotesk", sans-serif;
+  font-weight: 400;
+  font-size: clamp(1.75rem, 2.78vw, 2.5rem); /* 28px -> 40px */
+  line-height: 0.95;
+  letter-spacing: -0.025em;
+}
+
+.aod-body {
+  font-family: "Founders Grotesk", sans-serif;
+  font-weight: 400;
+  font-size: clamp(1.125rem, 1.39vw, 1.25rem); /* 18px mobile -> 20px desktop */
+  line-height: 1.24;
+  letter-spacing: -0.01em;
+}
+
+.aod-small-body {
+  font-family: "Founders Grotesk", sans-serif;
+  font-weight: 400;
+  font-size: 0.9375rem; /* 15px */
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+
+.aod-mono-s {
+  font-family: "Founders Grotesk Mono", monospace;
+  font-weight: 400;
+  font-size: 0.875rem; /* 14px */
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.aod-mono-xs {
+  font-family: "Founders Grotesk Mono", monospace;
+  font-weight: 400;
+  font-size: 0.75rem; /* 12px */
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+/* Signature Documentary-Style Pill Buttons (#FFA200 / #FFFFFF / #000000) */
+.zenvora-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  font-family: "Founders Grotesk Mono", monospace;
+  font-weight: 400;
+  font-size: 0.875rem; /* 14px */
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  flex-shrink: 0;
+  overflow: hidden;
+  transition: color 240ms cubic-bezier(0.25, 1, 0.5, 1), border-color 240ms cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.zenvora-btn > * {
+  position: relative;
+  z-index: 1;
+}
+
+.zenvora-btn::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 320ms cubic-bezier(0.25, 1, 0.5, 1);
+  z-index: 0;
+}
+
+.zenvora-btn:hover::before,
+.zenvora-btn:focus-visible::before {
+  transform: scaleY(1);
+  transform-origin: bottom;
+}
+
+.zenvora-btn-primary {
+  background-color: #FFA200;
+  color: #000000;
+}
+
+.zenvora-btn-primary::before {
+  background-color: #FFFFFF;
+}
+
+.zenvora-btn-light {
+  background-color: #FFFFFF;
+  color: #000000;
+}
+
+.zenvora-btn-light::before {
+  background-color: #FFA200;
+}
+
+.zenvora-btn-outline {
+  background-color: transparent;
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.zenvora-btn-outline::before {
+  background-color: #FFA200;
+}
+
+.zenvora-btn-outline:hover,
+.zenvora-btn-outline:focus-visible {
+  color: #000000;
+  border-color: #FFA200;
+}
+
+/* Infinite Leftward Marquee Animation */
+@keyframes zenvora-marquee-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-viewport {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding-top: 2.5rem;
+  padding-bottom: 2.75rem;
+}
+
+.marquee-track {
+  display: flex;
+  align-items: stretch;
+  width: max-content;
+  will-change: transform;
+  animation: zenvora-marquee-left var(--marquee-duration, 46s) linear infinite;
+}
+
+/* Pause horizontal loop seamlessly on hover or keyboard focus */
+.marquee-viewport:hover .marquee-track,
+.marquee-viewport:focus-within .marquee-track,
+.marquee-viewport[data-paused="true"] .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Individual card magnification with zero layout shift */
+.marquee-card {
+  position: relative;
+  z-index: 1;
+  transform: translateZ(0) scale(1);
+  transform-origin: center center;
+  will-change: transform;
+  transition:
+    transform 240ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 240ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.marquee-card:hover,
+.marquee-card:focus-visible {
+  z-index: 30;
+  transform: translateZ(0) scale(1.08);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-viewport {
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+  .marquee-track {
+    animation: none;
+  }
+  .marquee-card:hover,
+  .marquee-card:focus-visible {
+    transform: translateZ(0) scale(1.03);
+  }
+}

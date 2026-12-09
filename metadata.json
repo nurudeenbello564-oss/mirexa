@@ -1,0 +1,6 @@
+{
+  "name": "Zenvora Media",
+  "description": "Independent publishing and media house dedicated to literary fiction, cultural monographs, and enduring non-fiction.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
